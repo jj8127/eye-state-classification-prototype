@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eye-mouse-control"
+version = "0.1.0"
+description = "Webcam-based eye mouse control prototype."
+requires-python = ">=3.11"
+dependencies = [
+  "eyetrax>=0.4.0",
+  "joblib>=1.3.0",
+  "mediapipe>=0.10.0",
+  "numpy>=1.24.0,<2",
+  "opencv-python>=4.8.0",
+  "pynput>=1.7.6",
+  "pyautogui>=0.9.54",
+  "scikit-learn>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0",
+]
+
+[project.scripts]
+eye-mouse-control = "eye_mouse_control.app:main"
+eye-state-collect = "eye_mouse_control.collect_dataset:main"
+eye-state-random-collect = "eye_mouse_control.collect_random_dataset:main"
+eye-state-train = "eye_mouse_control.train_experiment:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
